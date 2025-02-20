@@ -1,3 +1,8 @@
+app_repo_url: https://github.com/banago/simple-php-website
+app_directory: /var/www/myapp
+app_version: master
+app_name: MyApp
+
 php_memory_limit: "256M"
 php_max_execution_time: "60"
 php_upload_max_filesize: "64M"

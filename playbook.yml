@@ -1,12 +1,8 @@
 ---
 - hosts: all
-  vars:
-    app_directory: /var/www/myapp
-    db_name_production: myapp_production
-    db_name_staging: myapp_staging
-    db_user_production: myapp_user
-    db_user_staging: myapp_user
-
+  vars_files:
+    - group_vars/all/vars.yml
+    - group_vars/all/vault.yml
   roles:
     - sudo
     - role: nginx
@@ -16,7 +12,6 @@
     - role: mysql
       become: true
     - app
-
   post_tasks:
     - name: Restart nginx
       become: true
