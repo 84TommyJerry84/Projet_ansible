@@ -3,12 +3,22 @@
   vars_files:
     - group_vars/all/vars.yml
     - group_vars/all/vault.yml
+  
   roles:
-    - sudo
+    - role: sudo
+      tags: sudo
+
     - role: nginx
       become: true
+      tags: nginx
+
     - role: php
       become: true
+      tags: php
+
     - role: mysql
       become: true
-    - app
+      tags: mysql
+
+    - role: app
+      tags: app
