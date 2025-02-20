@@ -1,0 +1,40 @@
+- name: Install git
+  apt:
+    name: git
+    state: present
+  become: yes
+
+- name: Remove existing app directory if exists
+  file:
+    path: "{{ app_directory }}"
+    state: absent
+  become: yes
+
+- name: Create application directory
+  file:
+    path: "{{ app_directory }}"
+    state: directory
+    owner: "{{ ansible_user }}"
+    group: "{{ ansible_user }}"
+    mode: '0755'
+  become: yes
+
+- name: Configure Git safe directory
+  command: git config --global --add safe.directory {{ app_directory }}
+  become: yes
+
+- name: Clone application repository
+  ansible.builtin.git:
+    repo: "{{ app_repo_url }}"
+    dest: "{{ app_directory }}"
+    version: "{{ app_version }}"
+
+- name: Set final directory permissions
+  file:
+    path: "{{ app_directory }}"
+    state: directory
+    owner: www-data
+    group: www-data
+    mode: '0755'
+    recurse: yes
+  become: yes

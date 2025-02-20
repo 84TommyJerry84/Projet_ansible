@@ -1,0 +1,4 @@
+app_repo_url: https://github.com/banago/simple-php-website
+app_directory: /var/www/myapp
+app_version: master
+app_name: MyApp

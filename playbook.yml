@@ -1,0 +1,25 @@
+---
+- hosts: all
+  vars:
+    app_directory: /var/www/myapp
+    db_name_production: myapp_production
+    db_name_staging: myapp_staging
+    db_user_production: myapp_user
+    db_user_staging: myapp_user
+
+  roles:
+    - sudo
+    - role: nginx
+      become: true
+    - role: php
+      become: true
+    - role: mysql
+      become: true
+    - app
+
+  post_tasks:
+    - name: Restart nginx
+      become: true
+      service:
+        name: nginx
+        state: restarted

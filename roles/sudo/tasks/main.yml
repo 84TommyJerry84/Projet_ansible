@@ -1,0 +1,7 @@
+- name: Ensure ansible user can sudo without password
+  become: true  # Ajoutez cette ligne
+  lineinfile:
+    path: /etc/sudoers
+    regexp: '^ansible ALL='
+    line: 'ansible ALL=(ALL) NOPASSWD: ALL'
+    validate: 'visudo -cf %s'

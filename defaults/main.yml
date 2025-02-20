@@ -1,0 +1,17 @@
+---
+db_name_production: myapp_production
+db_name_staging: myapp_staging
+db_user_production: myapp_user
+db_user_staging: myapp_user
+
+php_memory_limit: "128M"
+
+app_repo_url: app_repo_url: https://github.com/WordPress/WordPress.git
+app_directory: /var/www/myapp
+app_version: master
+app_name: MyApp
+
+db_host: localhost
+db_name: myapp
+db_user: myapp
+db_password: changeme

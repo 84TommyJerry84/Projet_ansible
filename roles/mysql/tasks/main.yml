@@ -1,0 +1,48 @@
+- name: Installer MySQL
+  apt:
+    name: 
+      - mariadb-server
+      - python3-pymysql
+    state: present
+    update_cache: yes
+  become: yes
+
+- name: S'assurer que MariaDB est démarré
+  service:
+    name: mariadb
+    state: started
+    enabled: yes
+  become: yes
+
+- name: Configure root password
+  mysql_user:
+    name: root
+    host: localhost
+    password: "{{ mysql_root_password }}"
+    login_unix_socket: /var/run/mysqld/mysqld.sock
+    state: present
+  become: yes
+
+- name: Créer le fichier .my.cnf pour root
+  template:
+    src: my.cnf.j2
+    dest: /root/.my.cnf
+    mode: '0600'
+  become: yes
+
+- name: Créer l'utilisateur MySQL pour l'environnement
+  mysql_user:
+    name: "{{ db_user }}"
+    password: "{{ db_password }}"
+    host: "localhost"
+    priv: "{{ db_name }}.*:ALL"
+    state: present
+    login_unix_socket: /var/run/mysqld/mysqld.sock
+  become: yes
+
+- name: Créer la base de données
+  mysql_db:
+    name: "{{ db_name }}"
+    state: present
+    login_unix_socket: /var/run/mysqld/mysqld.sock
+  become: yes

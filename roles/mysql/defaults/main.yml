@@ -1,0 +1,5 @@
+db_host: localhost
+mysql_root_password: "votre_mot_de_passe_root"
+db_user: "votre_user"
+db_password: "votre_password"
+db_name: "votre_db"
