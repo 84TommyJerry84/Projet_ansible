@@ -1,0 +1,7 @@
+
+php_memory_limit: "256M"
+php_max_execution_time: "60"
+php_display_errors: "Off"
+php_error_reporting: "E_ALL & ~E_DEPRECATED & ~E_STRICT"
+db_name: "{{ db_name_production }}"
+db_user: "{{ db_user_production }}"

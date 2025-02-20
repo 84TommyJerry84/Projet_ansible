@@ -12,9 +12,3 @@
     - role: mysql
       become: true
     - app
-  post_tasks:
-    - name: Restart nginx
-      become: true
-      service:
-        name: nginx
-        state: restarted

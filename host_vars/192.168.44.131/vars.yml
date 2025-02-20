@@ -1,0 +1,6 @@
+php_memory_limit: "512M"
+php_max_execution_time: "120"
+php_display_errors: "On"
+php_error_reporting: "E_ALL"
+db_name: "{{ db_name_staging }}"
+db_user: "{{ db_user_staging }}"
