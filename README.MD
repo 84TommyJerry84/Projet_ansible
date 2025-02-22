@@ -1,7 +1,7 @@
 
 # Projet Ansible
 
-**Auteur :** Touhami BOUGHRARA / Djibril FALL / Khanison KHEEREESANTIKUL
+**Auteurs :** Touhami BOUGHRARA / Djibril FALL / Khanison KHEEREESANTIKUL
 
 
 ## Description
@@ -13,26 +13,61 @@ un environnement de production et un environnement de staging, avec des configur
 
 ```plaintext
 projet-ansible/
-├── group_vars/all/
-│   ├── vars.yml     # Variables globales
-│   └── vault.yml    # Variables sensibles (cryptées)
-├── host_vars/
-│   ├── 192.168.44.129/  # Variables Production
-│   └── 192.168.44.131/  # Variables Staging
-├── inventories/
-│   ├── production/
-│   └── staging/
-├── roles/
-│   ├── app/
-│   ├── mysql/
-│   ├── nginx/
-│   ├── php/
-│   └── sudo/
+├── ansible.cfg
+├── clean.yml
+├── group_vars
+│   └── all
+│       ├── vars.yml        # Variables globales
+│       └── vault.yml       # Variables sensibles (cryptées)
+├── host_vars
+│   ├── 192.168.44.129      # Variables Production
+│   │   └── vars.yml
+│   └── 192.168.44.131      # Variables Staging
+│       └── vars.yml
+├── inventories
+│   ├── production
+│   │   └── hosts
+│   └── staging
+│       └── hosts
+├── Makefile
 ├── playbook.yml
-└── clean.yml
+├── README.MD
+├── roles
+│   ├── app
+│   │   ├── tasks
+│   │   │   └── main.yml
+│   │   └── templates
+│   ├── mysql
+│   │   ├── tasks
+│   │   │   └── main.yml
+│   │   └── templates
+│   │       └── my.cnf.j2
+│   ├── nginx
+│   │   ├── handlers
+│   │   │   └── main.yml
+│   │   ├── tasks
+│   │   │   └── main.yml
+│   │   └── templates
+│   │       └── nginx.conf.j2
+│   ├── php
+│   │   ├── dafaults
+│   │   │   └── main.yml
+│   │   ├── handlers
+│   │   │   └── main.yml
+│   │   ├── tasks
+│   │   │   └── main.yml
+│   │   └── templates
+│   │       ├── php.ini.j2
+│   │       └── www.conf.j2
+│   └── sudo
+│       └── tasks
+│           └── main.yml
+└── site.yml
 ```
 
 ## Environnements
+
+Les adresses IP sont à adapter en fonction de chacun.
 
 | Type       | IP              |
 |------------|-----------------|
@@ -51,7 +86,7 @@ projet-ansible/
 
 ### Déploiement complet
 
-mdp du vault : titi
+Mot de passe du vault : `titi`
 
 ```bash
 ansible-playbook playbook.yml --ask-vault-pass
